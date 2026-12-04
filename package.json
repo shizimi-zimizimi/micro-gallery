@@ -11,6 +11,7 @@
         "prebuild": "node scripts/prepare-gallery.mjs"
     },
     "dependencies": {
+        "canvas-confetti": "^1.9.4",
         "vue": "^3.5.46"
     },
     "devDependencies": {
