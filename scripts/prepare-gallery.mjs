@@ -11,7 +11,7 @@ if (!domain || !apiKey) {
 
 const url = new URL(`https://${domain}.microcms.io/api/v1/image`);
 url.searchParams.set("fields", "id,title,alt,image");
-url.searchParams.set("orders", "-publishedAt");
+url.searchParams.set("orders", "system:default");
 url.searchParams.set("limit", "100");
 
 const photos = [];
