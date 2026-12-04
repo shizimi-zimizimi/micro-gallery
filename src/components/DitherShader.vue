@@ -393,11 +393,19 @@ function processImage(img: HTMLImageElement) {
 
     // Setup animation if enabled
     if (props.animated) {
-        const animate = () => {
-            timeRef.value += props.animationSpeed;
-            applyDithering(ctx, displayWidth, displayHeight, timeRef.value);
+        let lastUpdate = performance.now();
+        const updateInterval = 125;
+
+        const animate = (now: number) => {
+            if (now - lastUpdate >= updateInterval) {
+                lastUpdate = now;
+                timeRef.value += props.animationSpeed;
+                applyDithering(ctx, displayWidth, displayHeight, timeRef.value);
+            }
+
             animationRef.value = requestAnimationFrame(animate);
         };
+
         animationRef.value = requestAnimationFrame(animate);
     }
 }

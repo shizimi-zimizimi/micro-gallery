@@ -64,6 +64,8 @@ function showDither(event, photoId) {
                     <img
                         :src="`${photo.image.url}?fit=max&w=900&h=900`"
                         :alt="photo.alt ?? photo.image.alt ?? ''"
+                        draggable="false"
+                        @dragstart.prevent
                         @click="celebrate"
                     />
                     <div
