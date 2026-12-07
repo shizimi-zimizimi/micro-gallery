@@ -52,38 +52,44 @@ function showDither(event, photoId) {
             @pointermove="moveGlow"
             @pointerleave="hideGlow"
         >
-            <h1>SCKETCHBOOK</h1>
             <div class="gallery">
-                <div
+                <figure
                     v-for="photo in photos"
                     :key="photo.id"
                     class="gallery-item"
-                    @pointerenter="showDither($event, photo.id)"
-                    @pointerleave="hoveredPhotoId = null"
                 >
-                    <img
-                        :src="`${photo.image.url}?fit=max&w=900&h=900`"
-                        :alt="photo.alt ?? photo.image.alt ?? ''"
-                        draggable="false"
-                        @dragstart.prevent
-                        @click="celebrate"
-                    />
+                    <figcaption class="photo-title">
+                        {{ photo.title?.trim() || "NoName.jpg" }}
+                    </figcaption>
                     <div
-                        v-if="hoveredPhotoId === photo.id"
-                        class="photo-dither"
-                        aria-hidden="true"
+                        class="photo-media"
+                        @pointerenter="showDither($event, photo.id)"
+                        @pointerleave="hoveredPhotoId = null"
                     >
-                        <DitherShader
+                        <img
                             :src="`${photo.image.url}?fit=max&w=900&h=900`"
-                            dither-mode="noise"
-                            color-mode="duotone"
-                            primary-color="#3c985a"
-                            secondary-color="#420000"
-                            :grid-size="3"
-                            :animated="true"
+                            :alt="photo.alt ?? photo.image.alt ?? ''"
+                            draggable="false"
+                            @dragstart.prevent
+                            @click="celebrate"
                         />
+                        <div
+                            v-if="hoveredPhotoId === photo.id"
+                            class="photo-dither"
+                            aria-hidden="true"
+                        >
+                            <DitherShader
+                                :src="`${photo.image.url}?fit=max&w=900&h=900`"
+                                dither-mode="noise"
+                                color-mode="duotone"
+                                primary-color="#3c985a"
+                                secondary-color="#420000"
+                                :grid-size="3"
+                                :animated="true"
+                            />
+                        </div>
                     </div>
-                </div>
+                </figure>
             </div>
         </div>
     </main>
@@ -91,7 +97,6 @@ function showDither(event, photoId) {
 
 <style scoped>
 .neon-frame {
-    border: 3px solid #dcff62;
     padding: 6px;
     background: linear-gradient(
         115deg,
@@ -126,7 +131,36 @@ h1 {
 
 .gallery-item {
     break-inside: avoid;
-    margin-bottom: 8px;
+    margin: 0 0 8px;
+    border: outset 4px #aaa;
+}
+
+.photo-title {
+    padding: 2px 8px;
+    background: linear-gradient(to right, #010280 0%, #1084d0 100%);
+    color: #fff;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    text-align: left;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.photo-title::after {
+    content: "×";
+    background-color: #adadad;
+    border: outset 2px #adadad;
+    font-size: 22px;
+    color: #777;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-media {
     position: relative;
 }
 
@@ -190,8 +224,6 @@ h1 {
     }
     .gallery-item {
         margin-bottom: 16px;
-        border-right: #ec54be solid 4px;
-        border-bottom: solid #40c6fa 4px;
     }
 }
 
